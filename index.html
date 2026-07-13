@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benimle Barışır Mısın? ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Arka plan kalpleri için stil */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 0, 100, 0.15);
+            font-size: 24px;
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Ana Kart Yapısı */
+        .container {
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid #ff4d6d;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.4);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            margin: 20px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .teddy {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .heart-divider {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const heartCount = 30;
+        for (let i = 0; i < heartCount; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <div class="teddy">🧸❤️🧸</div>
+        <h1>Her Şey İçin Özür Dilerim...</h1>
+        <div class="heart-divider">💖💖💖</div>
+        
+        <p>
+            Seni kırdığım veya üzdüğüm her an için gerçekten çok pişmanım. 
+            Bizim sevgimiz, ufak tefek tartışmalardan çok daha büyük ve güçlü. 
+            Gözlerindeki o güzel gülüşü tekrar görmek için sabırsızlanıyorum.
+        </p>
+
+        <p><strong>Benim için çok değerlisin, lütfen beni affet. En kısa zamanda her şeyi tatlıya bağlayalım. En çok seni seviyorum! 🌹</strong></p>
+        
+        <div class="heart-divider">💖💖💖</div>
+    </div>
+
+</body>
+  </html>
