@@ -1,10 +1,9 @@
-)
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benimle Barışır Mısın? ❤️</title>
+    <title>Benimle barısır mısınlutfrnnn😞? </title>
     <!-- Konfeti Efekti İçin Kütüphane -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
@@ -47,7 +46,7 @@
             z-index: 10;
             backdrop-filter: blur(8px);
             color: #ffffff;
-            display: none; /* JavaScript ile sırayla açılacak */
+            display: none;
         }
 
         .active {
@@ -186,7 +185,7 @@
         <p id="ttt-status" style="margin-top:15px; color:#ff4d6d;"></p>
     </div>
 
-    <!-- 2. AŞAMA: TAŞ KAĞT MAKAS -->
+    <!-- 2. AŞAMA: TAŞ KAĞIT MAKAS -->
     <div id="stage2" class="container">
         <h2>BİL BAKALIM BEN NE SEÇTİM ASKIM</h2>
         <div class="rps-buttons">
@@ -220,13 +219,12 @@
                 item.className = 'falling-item';
                 item.innerHTML = emoji;
                 item.style.left = Math.random() * 100 + 'vw';
-                item.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3-6 saniye arası düşüş
-                item.style.fontSize = (Math.random() * 15 + 15) + 'px'; // 15px - 30px arası boyut
+                item.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                item.style.fontSize = (Math.random() * 15 + 15) + 'px';
                 document.body.appendChild(item);
 
-                // Ekrandan çıkınca sil
                 setTimeout(() => { item.remove(); }, 6000);
-            }, 300); // Her 300ms'de bir düşür
+            }, 300);
         }
 
         // Başlangıçta minik ayıcıklar düşsün
@@ -253,7 +251,6 @@
                 startFallingAnimation(emoji);
             }, 2000);
         }
-
 
         // --- OYUN 1: TIC TAC TOE (ORTA SEVİYE YAPAY ZEKA) ---
         const cells = document.querySelectorAll('.cell');
@@ -288,8 +285,7 @@
                 return;
             }
 
-            // Yapay zekanın hamlesi
-            isGameActive = false; // AI oynarken tıklamayı kapat
+            isGameActive = false;
             setTimeout(() => {
                 aiMove();
                 if (checkWin("O")) {
@@ -325,9 +321,7 @@
             }, 1500);
         }
 
-        // Orta Seviye Yapay Zeka Mantığı
         function aiMove() {
-            // 1. Kazanma şansı varsa kazan (O için)
             for (let pattern of winPatterns) {
                 let countO = pattern.filter(i => boardState[i] === "O").length;
                 let countEmpty = pattern.filter(i => boardState[i] === "").length;
@@ -337,7 +331,6 @@
                     return;
                 }
             }
-            // 2. Oyuncunun (X) kazanmasını engelle
             for (let pattern of winPatterns) {
                 let countX = pattern.filter(i => boardState[i] === "X").length;
                 let countEmpty = pattern.filter(i => boardState[i] === "").length;
@@ -347,18 +340,15 @@
                     return;
                 }
             }
-            // 3. Merkez boşsa al
             if (boardState[4] === "") {
                 makeMove(4, "O");
                 return;
             }
-            // 4. Rastgele oyna (Yenilmesi zor olmasın diye)
             let emptyCells = [];
             boardState.forEach((val, idx) => { if(val === "") emptyCells.push(idx); });
             let randomMove = emptyCells[Math.floor(Math.random() * emptyCells.length)];
             makeMove(randomMove, "O");
         }
-
 
         // --- OYUN 2: TAŞ KAĞIT MAKAS (BOT HEP MAKAS SEÇER) ---
         let winCountRPS = 0;
@@ -368,31 +358,22 @@
             if(rpsLock) return;
             rpsLock = true;
 
-            const botChoice = "makas"; // Bot her zaman makas seçiyor!
             const statusDiv = document.getElementById('rps-status');
 
             if (userChoice === 'tas') {
-                // Kullanıcı taş seçti -> Kazanır!
                 statusDiv.innerText = "bu çok kolay oldu bir daha oyna!";
                 winCountRPS++;
                 
                 setTimeout(() => {
                     statusDiv.innerText = "";
                     if (winCountRPS >= 2) {
-                        // 2 kere yendiğinde otomatik 3. sayfaya geçiş
                         showOverlayAndTransition("2. Oyunu Da Geçtin! 😍", 3, "bg-final", "🎈");
                     } else {
                         rpsLock = false;
                     }
                 }, 2000);
 
-            } else if (userChoice === 'makas') {
-                // Beraberlik durumu (Makas vs Makas)
-                statusDiv.innerText = "başarısız oldun askım tekrar seciceksib😘";
-                setTimeout(() => { statusDiv.innerText = ""; rpsLock = false; }, 2000);
-
-            } else if (userChoice === 'kagit') {
-                // Kaybetme durumu (Kağıt vs Makas)
+            } else {
                 statusDiv.innerText = "başarısız oldun askım tekrar seciceksib😘";
                 setTimeout(() => { statusDiv.innerText = ""; rpsLock = false; }, 2000);
             }
